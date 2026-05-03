@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>INDUSTRY Prague — Shisha & Hip-Hop Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   CSS VARIABLES & RESET
+══════════════════════════════════════════ */
+:root{
+  --bg:#080808;
+  --surface:#0f0f0f;
+  --card:#141414;
+  --border:#1e1e1e;
+  --gold:#c9a84c;
+  --gold2:#f0c96a;
+  --red:#e63946;
+  --white:#f5f5f0;
+  --muted:#666;
+  --grad1: linear-gradient(135deg,#c9a84c 0%,#f0c96a 50%,#c9a84c 100%);
+  --grad-bg: radial-gradient(ellipse at 20% 50%,rgba(201,168,76,.08) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(230,57,70,.06) 0%,transparent 50%);
+  --font-display:'Bebas Neue',sans-serif;
+  --font-ui:'Syne',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-ui);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM CURSOR
+══════════════════════════════════════════ */
+.cursor{
+  width:12px;height:12px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:99999;
+  transition:transform .15s ease;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:40px;height:40px;
+  border:1px solid rgba(201,168,76,.5);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:99998;
+  transition:transform .35s cubic-bezier(.23,1,.32,1),width .2s,height .2s,border-color .2s;
+}
+body:hover .cursor{transform:translate(-50%,-50%)}
+body:hover .cursor-ring{transform:translate(-50%,-50%)}
+a:hover~.cursor,.btn:hover~.cursor{transform:translate(-50%,-50%) scale(2)}
+
+/* ══════════════════════════════════════════
+   PRELOADER
+══════════════════════════════════════════ */
+#preloader{
+  position:fixed;inset:0;
+  background:#000;
+  z-index:10000;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.pre-logo{
+  font-family:var(--font-display);
+  font-size:clamp(3rem,12vw,9rem);
+  letter-spacing:.1em;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:preLogoPulse 1.5s ease infinite alternate;
+  text-align:center;
+}
+@keyframes preLogoPulse{
+  from{opacity:.4;filter:blur(2px)}
+  to{opacity:1;filter:blur(0)}
+}
+.pre-sub{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.4em;
+  color:var(--muted);
+  margin-top:1rem;
+  text-transform:uppercase;
+  animation:fadeInUp .8s ease .5s both;
+}
+.pre-bar{
+  width:200px;height:1px;
+  background:var(--border);
+  margin-top:3rem;
+  position:relative;overflow:hidden;
+}
+.pre-bar::after{
+  content:'';position:absolute;
+  inset:0;
+  background:var(--grad1);
+  animation:preBarSlide 2s ease forwards;
+}
+@keyframes preBarSlide{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(0)}
+}
+.pre-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);
+  background-size:80px 80px;
+  animation:preGridFade 2.5s ease forwards;
+}
+@keyframes preGridFade{to{opacity:0}}
+.pre-glitch{
+  position:absolute;inset:0;pointer-events:none;
+  animation:glitchAnim 3s steps(2) infinite;
+}
+@keyframes glitchAnim{
+  0%,100%{clip-path:inset(0 0 100% 0)}
+  25%{clip-path:inset(20% 0 60% 0);transform:translateX(-5px)}
+  50%{clip-path:inset(50% 0 10% 0);transform:translateX(5px)}
+  75%{clip-path:inset(80% 0 5% 0);transform:translateX(-3px)}
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  padding:1.2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s,padding .4s;
+}
+nav.scrolled{
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(20px);
+  padding:.8rem 3rem;
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  letter-spacing:.1em;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;align-items:center;gap:2.5rem;
+  list-style:none;
+}
+.nav-links a{
+  font-family:var(--font-mono);
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+  transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;
+  bottom:-4px;left:0;right:0;height:1px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* Lang switcher */
+.lang-switcher{
+  display:flex;gap:.5rem;
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.1em;
+}
+.lang-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);padding:.3rem .5rem;
+  cursor:pointer;text-transform:uppercase;
+  transition:all .2s;letter-spacing:.1em;
+  font-family:var(--font-mono);font-size:.6rem;
+}
+.lang-btn.active,.lang-btn:hover{
+  border-color:var(--gold);color:var(--gold);
+}
+
+/* Hamburger */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:.5rem;
+}
+.hamburger span{
+  display:block;width:26px;height:1px;
+  background:var(--gold);
+  transition:all .3s ease;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.mobile-menu{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(8,8,8,.98);
+  backdrop-filter:blur(20px);
+  z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--font-display);
+  font-size:2.5rem;
+  letter-spacing:.05em;
+  color:var(--white);
+  text-decoration:none;
+  transition:color .2s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero{
+  min-height:100svh;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 120%,rgba(201,168,76,.15),transparent),
+    radial-gradient(ellipse 50% 40% at 80% 30%,rgba(230,57,70,.1),transparent),
+    #050505;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%);
+}
+.particles{position:absolute;inset:0;overflow:hidden}
+.particle{
+  position:absolute;
+  width:2px;height:2px;
+  background:var(--gold);
+  border-radius:50%;
+  opacity:0;
+  animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.3}
+  100%{transform:translateY(-10vh) translateX(50px);opacity:0}
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:200px;
+  opacity:.5;pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  max-width:1100px;
+  padding:2rem;
+}
+.hero-eyebrow{
+  font-family:var(--font-mono);
+  font-size:.65rem;
+  letter-spacing:.5em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeInDown .8s ease .3s both;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(5rem,18vw,16rem);
+  line-height:.9;
+  letter-spacing:-.01em;
+  position:relative;
+  animation:heroTitleIn 1.2s cubic-bezier(.23,1,.32,1) .5s both;
+}
+@keyframes heroTitleIn{
+  from{opacity:0;transform:translateY(60px) skewY(3deg)}
+  to{opacity:1;transform:none}
+}
+.hero-title .line1{
+  display:block;
+  -webkit-text-stroke:1px rgba(201,168,76,.3);
+  color:transparent;
+  position:relative;
+}
+.hero-title .line1::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 3s linear infinite;
+  background-size:200%;
+}
+@keyframes shimmer{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+.hero-title .line2{
+  display:block;
+  color:var(--white);
+  -webkit-text-stroke:0;
+}
+.hero-sub{
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  letter-spacing:.3em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-top:2rem;
+  animation:fadeInUp .8s ease 1s both;
+}
+.hero-ctas{
+  margin-top:3rem;
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp .8s ease 1.2s both;
+}
+.btn{
+  font-family:var(--font-mono);
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:.9rem 2.2rem;
+  border:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  text-decoration:none;
+  transition:all .3s ease;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary{
+  background:var(--grad1);
+  color:#000;font-weight:700;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.2);
+  transform:translateX(-100%) skewX(-20deg);
+  transition:transform .5s ease;
+}
+.btn-primary:hover::after{transform:translateX(200%) skewX(-20deg)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3)}
+.btn-outline{
+  background:transparent;
+  color:var(--white);
+  border:1px solid var(--border);
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  animation:fadeInUp 1s ease 1.8s both;
+  z-index:2;
+}
+.hero-scroll span{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:var(--border);position:relative;overflow:hidden}
+.scroll-line::after{
+  content:'';position:absolute;
+  inset:0;background:var(--grad1);
+  animation:scrollLineAnim 2s ease infinite;
+}
+@keyframes scrollLineAnim{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(100%)}
+}
+.hero-ticker{
+  position:absolute;bottom:0;left:0;right:0;
+  height:40px;
+  background:var(--gold);
+  display:flex;align-items:center;overflow:hidden;
+  z-index:3;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:tickerScroll 25s linear infinite;
+  white-space:nowrap;
+}
+@keyframes tickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.ticker-item{
+  font-family:var(--font-display);
+  font-size:1rem;
+  letter-spacing:.15em;
+  color:#000;
+  padding:0 2rem;
+}
+.ticker-dot{color:rgba(0,0,0,.4)}
+
+/* ══════════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════════ */
+section{padding:7rem 0;position:relative}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-label{
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.5em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-label::after{
+  content:'';flex:1;max-width:60px;height:1px;background:var(--gold);
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,7vw,6rem);
+  line-height:.95;
+  letter-spacing:.02em;
+  margin-bottom:1.5rem;
+}
+.section-title em{
+  font-style:normal;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ══════════════════════════════════════════
+   ABOUT / INTRO
+══════════════════════════════════════════ */
+#about{background:var(--bg);overflow:hidden}
+.about-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+  aspect-ratio:4/5;
+}
+.about-frame{
+  width:100%;height:100%;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.about-gradient-box{
+  width:100%;height:100%;
+  background:
+    linear-gradient(135deg,rgba(201,168,76,.1) 0%,rgba(230,57,70,.08) 50%,rgba(201,168,76,.05) 100%),
+    var(--surface);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-big-letter{
+  font-family:var(--font-display);
+  font-size:clamp(8rem,20vw,20rem);
+  line-height:1;
+  -webkit-text-stroke:1px rgba(201,168,76,.15);
+  color:transparent;
+  user-select:none;
+  animation:floatY 6s ease infinite;
+}
+@keyframes floatY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+.about-frame-corner{
+  position:absolute;width:20px;height:20px;
+  border-color:var(--gold);border-style:solid;
+}
+.about-frame-corner.tl{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.about-frame-corner.tr{top:-1px;right:-1px;border-width:1px 1px 0 0}
+.about-frame-corner.bl{bottom:-1px;left:-1px;border-width:0 0 1px 1px}
+.about-frame-corner.br{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.about-badge{
+  position:absolute;
+  bottom:-1.5rem;right:-1.5rem;
+  width:100px;height:100px;
+  background:var(--gold);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:rotateSlow 10s linear infinite;
+  cursor:default;
+}
+@keyframes rotateSlow{to{transform:rotate(360deg)}}
+.about-badge span{
+  font-family:var(--font-display);
+  font-size:1.6rem;color:#000;line-height:1;
+}
+.about-badge small{font-family:var(--font-mono);font-size:.45rem;color:rgba(0,0,0,.6);letter-spacing:.1em}
+
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:3rem;
+}
+.stat{
+  background:var(--surface);
+  padding:1.5rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.stat:hover{background:var(--card)}
+.stat::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.stat:hover::before{opacity:1}
+.stat-num{
+  font-family:var(--font-display);
+  font-size:2.5rem;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;
+}
+.stat-label{
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.15em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-top:.3rem;
+}
+
+/* ══════════════════════════════════════════
+   ADVANTAGES
+══════════════════════════════════════════ */
+#advantages{
+  background:var(--surface);
+  position:relative;overflow:hidden;
+}
+#advantages::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad-bg);pointer-events:none;
+}
+.adv-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.adv-card{
+  background:var(--card);
+  padding:3rem 2rem;
+  position:relative;overflow:hidden;
+  transition:all .4s ease;
+  cursor:default;
+}
+.adv-card::before{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:0;
+  background:linear-gradient(to top,rgba(201,168,76,.07),transparent);
+  transition:height .4s ease;
+}
+.adv-card:hover::before{height:100%}
+.adv-card:hover{transform:translateY(-4px);z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.adv-icon{
+  font-size:2.5rem;
+  margin-bottom:1.5rem;
+  display:block;
+  filter:grayscale(1) brightness(.7);
+  transition:filter .4s;
+}
+.adv-card:hover .adv-icon{filter:grayscale(0) brightness(1)}
+.adv-num{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-family:var(--font-display);
+  font-size:5rem;
+  color:rgba(201,168,76,.06);
+  line-height:1;
+  transition:color .4s;
+}
+.adv-card:hover .adv-num{color:rgba(201,168,76,.12)}
+.adv-title{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  letter-spacing:.04em;
+  margin-bottom:.75rem;
+}
+.adv-desc{
+  font-size:.85rem;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+#services{background:var(--bg);overflow:hidden}
+.services-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+  margin-bottom:5rem;
+}
+.services-desc{font-size:.95rem;line-height:1.8;color:var(--muted);margin-top:1rem}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;
+}
+.service-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:2.5rem;
+  position:relative;overflow:hidden;
+  transition:all .4s cubic-bezier(.23,1,.32,1);
+  cursor:default;
+}
+.service-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad1);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover{
+  background:var(--card);
+  border-color:rgba(201,168,76,.2);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.service-emoji{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.service-title{
+  font-family:var(--font-display);
+  font-size:1.8rem;
+  letter-spacing:.03em;
+  margin-bottom:.5rem;
+}
+.service-sub{
+  font-family:var(--font-mono);
+  font-size:.6rem;letter-spacing:.2em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.service-desc{font-size:.85rem;line-height:1.7;color:var(--muted)}
+.service-tag{
+  display:inline-block;margin-top:1.5rem;
+  font-family:var(--font-mono);font-size:.55rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  border:1px solid var(--border);
+  color:var(--muted);padding:.3rem .8rem;
+  transition:all .3s;
+}
+.service-card:hover .service-tag{border-color:var(--gold);color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   MENU / ASSORTMENT
+══════════════════════════════════════════ */
+#menu{
+  background:var(--surface);
+  position:relative;overflow:hidden;
+}
+#menu::after{
+  content:'MENU';
+  position:absolute;right:-3rem;top:50%;transform:translateY(-50%) rotate(90deg);
+  font-family:var(--font-display);
+  font-size:clamp(5rem,15vw,15rem);
+  color:rgba(201,168,76,.03);
+  white-space:nowrap;pointer-events:none;line-height:1;
+}
+.menu-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  margin-bottom:3rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tab{
+  font-family:var(--font-mono);font-size:.65rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  background:none;border:none;color:var(--muted);
+  padding:1rem 1.5rem;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all .3s;white-space:nowrap;
+}
+.menu-tab.active,.menu-tab:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-panels{position:relative}
+.menu-panel{display:none;animation:panelIn .4s ease}
+.menu-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.menu-item{
+  background:var(--card);
+  padding:1.5rem 2rem;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  transition:background .3s;
+  position:relative;overflow:hidden;
+}
+.menu-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--grad1);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .3s ease;
+}
+.menu-item:hover::before{transform:scaleY(1)}
+.menu-item:hover{background:var(--surface)}
+.menu-item-info{}
+.menu-item-name{font-weight:700;font-size:.9rem;margin-bottom:.2rem}
+.menu-item-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+.menu-item-price{
+  font-family:var(--font-display);
+  font-size:1.4rem;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;margin-left:1rem;margin-top:.1rem;
+}
+
+/* ══════════════════════════════════════════
+   HOURS STRIP
+══════════════════════════════════════════ */
+#hours{
+  background:var(--gold);
+  padding:4rem 0;overflow:hidden;
+  position:relative;
+}
+.hours-layout{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:3rem;flex-wrap:wrap;
+}
+.hours-title{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,5vw,4rem);
+  color:#000;
+  flex-shrink:0;
+}
+.hours-grid{
+  display:flex;gap:2rem;flex-wrap:wrap;
+}
+.day-block{text-align:center}
+.day-name{
+  font-family:var(--font-mono);
+  font-size:.6rem;letter-spacing:.2em;
+  color:rgba(0,0,0,.5);text-transform:uppercase;
+  display:block;margin-bottom:.25rem;
+}
+.day-time{
+  font-family:var(--font-display);
+  font-size:1.2rem;color:#000;
+}
+.day-block.weekend .day-time{color:var(--red);font-size:1.4rem}
+
+/* ══════════════════════════════════════════
+   CONTACT / MAP
+══════════════════════════════════════════ */
+#contact{background:var(--bg);overflow:hidden}
+.contact-layout{
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:4rem;
+  align-items:start;
+}
+.contact-info{}
+.contact-item{
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 0;
+  display:flex;gap:1.5rem;align-items:flex-start;
+  transition:border-color .3s;
+}
+.contact-item:hover{border-color:rgba(201,168,76,.3)}
+.contact-item-icon{
+  font-size:1.3rem;
+  flex-shrink:0;margin-top:.1rem;
+  filter:grayscale(1) brightness(.6);
+  transition:filter .3s;
+}
+.contact-item:hover .contact-item-icon{filter:none}
+.contact-item-label{
+  font-family:var(--font-mono);font-size:.55rem;
+  letter-spacing:.2em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:.3rem;
+}
+.contact-item-val{font-size:.9rem;color:var(--white)}
+.contact-item-val a{color:inherit;text-decoration:none}
+.contact-item-val a:hover{color:var(--gold)}
+.map-container{
+  position:relative;
+  aspect-ratio:4/3;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.map-container iframe{
+  width:100%;height:100%;
+  border:none;
+  filter:grayscale(1) contrast(1.1) brightness(.7) invert(1) hue-rotate(160deg);
+  transition:filter .5s ease;
+}
+.map-container:hover iframe{filter:grayscale(.3) contrast(1) brightness(.85) invert(1) hue-rotate(160deg)}
+.map-overlay{
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom right,rgba(201,168,76,.04),transparent);
+  border:1px solid rgba(201,168,76,.1);
+}
+.map-label{
+  position:absolute;top:1rem;left:1rem;
+  background:rgba(8,8,8,.9);
+  border:1px solid var(--border);
+  padding:.5rem 1rem;
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.15em;color:var(--gold);
+  text-transform:uppercase;backdrop-filter:blur(10px);
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:3rem 0;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:2rem;
+}
+.footer-logo{
+  font-family:var(--font-display);
+  font-size:2rem;letter-spacing:.1em;
+  background:var(--grad1);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-links{
+  display:flex;gap:1.5rem;
+  list-style:none;flex-wrap:wrap;
+}
+.footer-links a{
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.15em;color:var(--muted);
+  text-decoration:none;transition:color .2s;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{
+  font-family:var(--font-mono);font-size:.6rem;
+  letter-spacing:.1em;color:var(--muted);
+  text-align:right;
+}
+.social-links{
+  display:flex;gap:1rem;
+}
+.social-link{
+  width:36px;height:36px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  text-decoration:none;color:var(--muted);
+  transition:all .3s;
+}
+.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05)}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:.7rem 1.5rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-layout{grid-template-columns:1fr}
+  .about-visual{max-width:400px;margin:0 auto}
+  .services-intro{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-layout{grid-template-columns:1fr}
+  .map-container{aspect-ratio:16/9}
+}
+@media(max-width:640px){
+  section{padding:4rem 0}
+  .services-grid{grid-template-columns:1fr}
+  .adv-grid{grid-template-columns:1fr}
+  .hours-layout{flex-direction:column;text-align:center}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-copy{text-align:center}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .lang-switcher{display:none}
+}
+@media(max-width:380px){
+  .about-stats{grid-template-columns:1fr}
+}
+
+/* Glitch text effect on hover */
+[data-glitch]:hover{
+  animation:glitchText .5s steps(2) infinite;
+}
+@keyframes glitchText{
+  0%{text-shadow:2px 0 var(--red),-2px 0 var(--gold)}
+  50%{text-shadow:-2px 0 var(--red),2px 0 var(--gold)}
+  100%{text-shadow:2px 0 var(--red),-2px 0 var(--gold)}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-grid"></div>
+  <div class="pre-logo">INDUSTRY</div>
+  <div class="pre-sub" data-i18n="preloader.sub">Prague · Old Town · Since 2018</div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">INDUSTRY</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav.about">O nás</a></li>
+    <li><a href="#advantages" data-i18n="nav.adv">Výhody</a></li>
+    <li><a href="#services" data-i18n="nav.services">Služby</a></li>
+    <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div style="position:absolute;top:1.5rem;right:1.5rem;display:flex;gap:.5rem">
+    <button class="lang-btn active" onclick="setLang('cs');closeMobileMenu()">CS</button>
+    <button class="lang-btn" onclick="setLang('en');closeMobileMenu()">EN</button>
+    <button class="lang-btn" onclick="setLang('de');closeMobileMenu()">DE</button>
+    <button class="lang-btn" onclick="setLang('ru');closeMobileMenu()">RU</button>
+  </div>
+  <a href="#about" onclick="closeMobileMenu()" data-i18n="nav.about">O nás</a>
+  <a href="#advantages" onclick="closeMobileMenu()" data-i18n="nav.adv">Výhody</a>
+  <a href="#services" onclick="closeMobileMenu()" data-i18n="nav.services">Služby</a>
+  <a href="#menu" onclick="closeMobileMenu()" data-i18n="nav.menu">Menu</a>
+  <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav.contact">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero.eyebrow">Malá Štupartská 3 · Praha 1 · Old Town</p>
+    <h1 class="hero-title">
+      <span class="line1" data-text="INDUSTRY" data-glitch>INDUSTRY</span>
+      <span class="line2" data-i18n="hero.sub1">PRAGUE</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub2">Hip-Hop Bar · Shisha · Cocktails · Karaoke</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary" data-i18n="hero.cta1">Prohlédnout menu</a>
+      <a href="#contact" class="btn btn-outline" data-i18n="hero.cta2">Jak nás najít</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <div class="about-frame-corner tl"></div>
+          <div class="about-frame-corner tr"></div>
+          <div class="about-frame-corner bl"></div>
+          <div class="about-frame-corner br"></div>
+          <div class="about-gradient-box">
+            <div class="about-big-letter">I</div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span>№1</span>
+          <small>HIP-HOP</small>
+        </div>
+        <div class="about-stats">
+          <div class="stat reveal reveal-delay-1">
+            <span class="stat-num">2</span>
+            <span class="stat-label" data-i18n="stat.floors">Patra</span>
+          </div>
+          <div class="stat reveal reveal-delay-2">
+            <span class="stat-num">100+</span>
+            <span class="stat-label" data-i18n="stat.cocktails">Koktejlů</span>
+          </div>
+          <div class="stat reveal reveal-delay-3">
+            <span class="stat-num">50+</span>
+            <span class="stat-label" data-i18n="stat.shisha">Dýmek</span>
+          </div>
+          <div class="stat reveal reveal-delay-4">
+            <span class="stat-num">7×</span>
+            <span class="stat-label" data-i18n="stat.week">Týdně</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <p class="section-label" data-i18n="about.label">O nás</p>
+        <h2 class="section-title" data-i18n="about.title">Více než jen <em>bar</em></h2>
+        <p style="font-size:.95rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem" data-i18n="about.p1">
+          INDUSTRY Prague je moderní hip-hopový bar v samém srdci Prahy, jen pár kroků od Staroměstského náměstí. Nabízíme jedinečný prostor ve dvou podlažích — přízemí a sklep — kde se mísí energie klubu s pohostinností baru.
+        </p>
+        <p style="font-size:.95rem;line-height:1.9;color:var(--muted);margin-bottom:2rem" data-i18n="about.p2">
+          Ve dne jsme shisha bar s nejlepším tabákem ve městě, v noci se proměňujeme v živý klub s bottle service, DJ setem a karaoke. Vítáme hosty, kteří hledají kvalitu, styl a nezapomenutelné zážitky.
+        </p>
+        <a href="#services" class="btn btn-primary" data-i18n="about.cta">Naše služby</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <p class="section-label reveal" data-i18n="adv.label">Proč my</p>
+    <h2 class="section-title reveal" data-i18n="adv.title">Naše <em>výhody</em></h2>
+    <div class="adv-grid">
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-num">01</span>
+        <span class="adv-icon">📍</span>
+        <h3 class="adv-title" data-i18n="adv1.title">Perfektní lokace</h3>
+        <p class="adv-desc" data-i18n="adv1.desc">Centrum Prahy, kousek od Staroměstského náměstí. Snadno dostupné pěšky, metrem i tramvají.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-num">02</span>
+        <span class="adv-icon">🎵</span>
+        <h3 class="adv-title" data-i18n="adv2.title">Hip-Hop atmosféra</h3>
+        <p class="adv-desc" data-i18n="adv2.desc">Nejlepší hip-hop, trap a R&B. Profesionální DJ sety každý víkend. Žijte rytmem města.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-num">03</span>
+        <span class="adv-icon">🍹</span>
+        <h3 class="adv-title" data-i18n="adv3.title">Prémiové koktejly</h3>
+        <p class="adv-desc" data-i18n="adv3.desc">Zkušení barmani, signaturní drinky a prémiový alkohol. Každý koktejl je malé umělecké dílo.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-1">
+        <span class="adv-num">04</span>
+        <span class="adv-icon">💨</span>
+        <h3 class="adv-title" data-i18n="adv4.title">Prémiová shisha</h3>
+        <p class="adv-desc" data-i18n="adv4.desc">Nejkvalitnější tabák, 50+ příchutí. Shisha bar otevřen od odpoledne. Relax a styl v jednom.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-2">
+        <span class="adv-num">05</span>
+        <span class="adv-icon">🎤</span>
+        <h3 class="adv-title" data-i18n="adv5.title">Karaoke & zábava</h3>
+        <p class="adv-desc" data-i18n="adv5.desc">Karaoke v suterénu, bottle service, soukromé oslavy. Perfektní pro skupiny a firemní akce.</p>
+      </div>
+      <div class="adv-card reveal reveal-delay-3">
+        <span class="adv-num">06</span>
+        <span class="adv-icon">⭐</span>
+        <h3 class="adv-title" data-i18n="adv6.title">Přátelský tým</h3>
+        <p class="adv-desc" data-i18n="adv6.desc">Profesionální a vstřícný personál. Příjemná obsluha velkých skupin. Přijďte jednou, vracejte se stále.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-intro">
+      <div>
+        <p class="section-label reveal" data-i18n="srv.label">Co nabízíme</p>
+        <h2 class="section-title reveal" data-i18n="srv.title">Naše <em>služby</em></h2>
+      </div>
+      <p class="services-desc reveal" data-i18n="srv.desc">Od klidného odpoledne s dýmkou přes večerní koktejly až po noční párty — INDUSTRY Prague je vaším místem pro každou příležitost.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-emoji">💨</span>
+        <h3 class="service-title" data-i18n="s1.title">Shisha Bar</h3>
+        <p class="service-sub" data-i18n="s1.sub">Od 16:00 denně</p>
+        <p class="service-desc" data-i18n="s1.desc">Prémiový tabák z celého světa. Komfortní pohovky, příjemná obsluha. Ideální pro relaxaci nebo přátelská posezení.</p>
+        <span class="service-tag" data-i18n="s1.tag">50+ příchutí</span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-emoji">🍸</span>
+        <h3 class="service-title" data-i18n="s2.title">Cocktail Bar</h3>
+        <p class="service-sub" data-i18n="s2.sub">Signaturní drinky</p>
+        <p class="service-desc" data-i18n="s2.desc">Více než 100 koktejlů, od klasiky po autorské recepty. Prémiové lihoviny, čerstvé ingredience, mistrovské zpracování.</p>
+        <span class="service-tag" data-i18n="s2.tag">100+ koktejlů</span>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-emoji">🎤</span>
+        <h3 class="service-title" data-i18n="s3.title">Karaoke</h3>
+        <p class="service-sub" data-i18n="s3.sub">Sklep / Basement</p>
+        <p class="service-desc" data-i18n="s3.desc">Suterén plný energie. Zpívejte své oblíbené hity, bavte přátele a vytvářejte nezapomenutelné vzpomínky.</p>
+        <span class="service-tag" data-i18n="s3.tag">Každý večer</span>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <span class="service-emoji">🥂</span>
+        <h3 class="service-title" data-i18n="s4.title">Bottle Service</h3>
+        <p class="service-sub" data-i18n="s4.sub">VIP experience</p>
+        <p class="service-desc" data-i18n="s4.desc">Rezervujte stůl s bottle service pro svou skupinu. Prémiový alkohol, osobní obsluha a VIP zacházení celý večer.</p>
+        <span class="service-tag" data-i18n="s4.tag">Rezervace nutná</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <p class="section-label reveal" data-i18n="menu.label">Výběr</p>
+    <h2 class="section-title reveal" data-i18n="menu.title">Náš <em>sortiment</em></h2>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="switchTab('cocktails')" data-i18n="tab.cocktails">Koktejly</button>
+      <button class="menu-tab" onclick="switchTab('shisha')" data-i18n="tab.shisha">Shisha</button>
+      <button class="menu-tab" onclick="switchTab('spirits')" data-i18n="tab.spirits">Lihoviny</button>
+      <button class="menu-tab" onclick="switchTab('softdrinks')" data-i18n="tab.soft">Nealko</button>
+    </div>
+    <div class="menu-panels reveal">
+      <div class="menu-panel active" id="panel-cocktails">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Industry Mule</div><div class="menu-item-desc">Vodka, ginger beer, lime, mint</div></div><div class="menu-item-price">220 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Prague Sour</div><div class="menu-item-desc">Whiskey, lemon juice, egg white, bitters</div></div><div class="menu-item-price">230 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Negroni</div><div class="menu-item-desc">Gin, sweet vermouth, Campari</div></div><div class="menu-item-price">210 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Espresso Martini</div><div class="menu-item-desc">Vodka, Kahlúa, espresso shot</div></div><div class="menu-item-price">240 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Aperol Spritz</div><div class="menu-item-desc">Aperol, Prosecco, soda, orange</div></div><div class="menu-item-price">195 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mojito</div><div class="menu-item-desc">White rum, lime, mint, sugar, soda</div></div><div class="menu-item-price">195 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Old Fashioned</div><div class="menu-item-desc">Bourbon, sugar, angostura, orange peel</div></div><div class="menu-item-price">260 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Industry Special</div><div class="menu-item-desc">Signature secret recipe — try it!</div></div><div class="menu-item-price">280 Kč</div></div>
+      </div>
+      <div class="menu-panel" id="panel-shisha">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Двойное яблоко</div><div class="menu-item-desc">Klasická příchutí anýzu a jablek</div></div><div class="menu-item-price">450 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Watermelon Mint</div><div class="menu-item-desc">Svěží meloun s mátou</div></div><div class="menu-item-price">470 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Blueberry Ice</div><div class="menu-item-desc">Borůvky s ledovým chladivým efektem</div></div><div class="menu-item-price">470 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Strawberry Kiwi</div><div class="menu-item-desc">Sladké jahody a exotické kiwi</div></div><div class="menu-item-price">460 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Lemon Mint</div><div class="menu-item-desc">Citronová svěžest s mátou</div></div><div class="menu-item-price">450 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Mango Tango</div><div class="menu-item-desc">Tropické mango s příchutí pomeranče</div></div><div class="menu-item-price">480 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Industry Mix</div><div class="menu-item-desc">Naše signaturní kombinace — doporučujeme!</div></div><div class="menu-item-price">520 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Premium Coal Upgrade</div><div class="menu-item-desc">Přirozené uhlí pro lepší zážitek</div></div><div class="menu-item-price">+50 Kč</div></div>
+      </div>
+      <div class="menu-panel" id="panel-spirits">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jack Daniel's</div><div class="menu-item-desc">Tennessee Whiskey 4cl</div></div><div class="menu-item-price">150 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Hendrick's Gin</div><div class="menu-item-desc">Scottish Gin 4cl</div></div><div class="menu-item-price">180 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Grey Goose Vodka</div><div class="menu-item-desc">French Vodka 4cl</div></div><div class="menu-item-price">190 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Don Julio Tequila</div><div class="menu-item-desc">Blanco 4cl</div></div><div class="menu-item-price">200 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bottle Service — Vodka</div><div class="menu-item-desc">Grey Goose 0.7l + mixers</div></div><div class="menu-item-price">3 500 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bottle Service — Whiskey</div><div class="menu-item-desc">Johnnie Walker Black 0.7l</div></div><div class="menu-item-price">3 200 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Bottle Service — Champagne</div><div class="menu-item-desc">Moet & Chandon Brut 0.75l</div></div><div class="menu-item-price">4 500 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Beer — Pilsner Urquell</div><div class="menu-item-desc">0.5l draught</div></div><div class="menu-item-price">75 Kč</div></div>
+      </div>
+      <div class="menu-panel" id="panel-softdrinks">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca-Cola</div><div class="menu-item-desc">0.3l sklo</div></div><div class="menu-item-price">70 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Fresh Orange Juice</div><div class="menu-item-desc">Čerstvě mačkaný 0.3l</div></div><div class="menu-item-price">90 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Red Bull</div><div class="menu-item-desc">0.25l</div></div><div class="menu-item-price">120 Kč</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Still Water</div><div class="menu-item-desc">0.33l</div></div><div class="menu-item-price">50 Kč</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="container">
+    <div class="hours-layout">
+      <div class="hours-title" data-i18n="hours.title">Otevírací<br>doba</div>
+      <div class="hours-grid">
+        <div class="day-block">
+          <span class="day-name" data-i18n="day.mon">Po</span>
+          <span class="day-time">16:00–02:00</span>
+        </div>
+        <div class="day-block">
+          <span class="day-name" data-i18n="day.tue">Út</span>
+          <span class="day-time">16:00–02:00</span>
+        </div>
+        <div class="day-block">
+          <span class="day-name" data-i18n="day.wed">St</span>
+          <span class="day-time">16:00–02:00</span>
+        </div>
+        <div class="day-block">
+          <span class="day-name" data-i18n="day.thu">Čt</span>
+          <span class="day-time">16:00–02:00</span>
+        </div>
+        <div class="day-block weekend">
+          <span class="day-name" data-i18n="day.fri">Pá</span>
+          <span class="day-time">16:00–04:00</span>
+        </div>
+        <div class="day-block weekend">
+          <span class="day-name" data-i18n="day.sat">So</span>
+          <span class="day-time">16:00–04:00</span>
+        </div>
+        <div class="day-block">
+          <span class="day-name" data-i18n="day.sun">Ne</span>
+          <span class="day-time">16:00–02:00</span>
+        </div>
+      </div>
+      <a href="tel:+420776773137" class="btn btn-outline" style="border-color:#000;color:#000;font-size:.7rem">
+        📞 +420 776 773 137
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal" data-i18n="contact.label">Kde nás najdete</p>
+    <h2 class="section-title reveal" data-i18n="contact.title">Kontakt & <em>mapa</em></h2>
+    <div class="contact-layout" style="margin-top:3rem">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <p class="contact-item-label" data-i18n="ci.addr">Adresa</p>
+            <p class="contact-item-val">Malá Štupartská 3<br>110 00 Praha 1, Staré Město</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <p class="contact-item-label" data-i18n="ci.phone">Telefon</p>
+            <p class="contact-item-val"><a href="tel:+420776773137">+420 776 773 137</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🕐</span>
+          <div>
+            <p class="contact-item-label" data-i18n="ci.hours">Otevřeno</p>
+            <p class="contact-item-val" data-i18n="ci.hours.val">Po–Čt, Ne: 16:00–02:00<br>Pá–So: 16:00–04:00</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🚇</span>
+          <div>
+            <p class="contact-item-label" data-i18n="ci.metro">Metro</p>
+            <p class="contact-item-val" data-i18n="ci.metro.val">Náměstí Republiky (B) · Staroměstská (A)</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="Facebook">FB</a>
+            <a href="#" class="social-link" aria-label="TikTok">TK</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-container reveal reveal-delay-2">
+        <div class="map-label" data-i18n="map.label">INDUSTRY Prague</div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.0!2d14.4244838!3d50.0879893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b94ebcef204ed%3A0xae7c41f90fedd17c!2sINDUSTRY%20Prague!5e0!3m2!1scs!2scz!4v1"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="INDUSTRY Prague map">
+        </iframe>
+        <div class="map-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">INDUSTRY</div>
+      <ul class="footer-links">
+        <li><a href="#about" data-i18n="nav.about">O nás</a></li>
+        <li><a href="#services" data-i18n="nav.services">Služby</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 INDUSTRY Prague<br>Malá Štupartská 3, Praha 1</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   i18n DATA
+══════════════════════════════════════════ */
+const translations = {
+  cs:{
+    "preloader.sub":"Praha · Staré Město · Since 2018",
+    "nav.about":"O nás","nav.adv":"Výhody","nav.services":"Služby","nav.menu":"Menu","nav.contact":"Kontakt",
+    "hero.eyebrow":"Malá Štupartská 3 · Praha 1 · Staré Město",
+    "hero.sub1":"PRAGUE","hero.sub2":"Hip-Hop Bar · Shisha · Koktejly · Karaoke",
+    "hero.cta1":"Prohlédnout menu","hero.cta2":"Jak nás najít","hero.scroll":"Scroll",
+    "about.label":"O nás","about.title":"Více než jen bar",
+    "about.p1":"INDUSTRY Prague je moderní hip-hopový bar v samém srdci Prahy, jen pár kroků od Staroměstského náměstí. Nabízíme jedinečný prostor ve dvou podlažích — přízemí a sklep — kde se mísí energie klubu s pohostinností baru.",
+    "about.p2":"Ve dne jsme shisha bar s nejlepším tabákem ve městě, v noci se proměňujeme v živý klub s bottle service, DJ setem a karaoke. Vítáme hosty, kteří hledají kvalitu, styl a nezapomenutelné zážitky.",
+    "about.cta":"Naše služby",
+    "stat.floors":"Patra","stat.cocktails":"Koktejlů","stat.shisha":"Dýmek","stat.week":"Týdně",
+    "adv.label":"Proč my","adv.title":"Naše výhody",
+    "adv1.title":"Perfektní lokace","adv1.desc":"Centrum Prahy, kousek od Staroměstského náměstí. Snadno dostupné pěšky, metrem i tramvají.",
+    "adv2.title":"Hip-Hop atmosféra","adv2.desc":"Nejlepší hip-hop, trap a R&B. Profesionální DJ sety každý víkend. Žijte rytmem města.",
+    "adv3.title":"Prémiové koktejly","adv3.desc":"Zkušení barmani, signaturní drinky a prémiový alkohol. Každý koktejl je malé umělecké dílo.",
+    "adv4.title":"Prémiová shisha","adv4.desc":"Nejkvalitnější tabák, 50+ příchutí. Shisha bar otevřen od odpoledne. Relax a styl v jednom.",
+    "adv5.title":"Karaoke & zábava","adv5.desc":"Karaoke v suterénu, bottle service, soukromé oslavy. Perfektní pro skupiny a firemní akce.",
+    "adv6.title":"Přátelský tým","adv6.desc":"Profesionální a vstřícný personál. Příjemná obsluha velkých skupin. Přijďte jednou, vracejte se stále.",
+    "srv.label":"Co nabízíme","srv.title":"Naše služby","srv.desc":"Od klidného odpoledne s dýmkou přes večerní koktejly až po noční párty — INDUSTRY Prague je vaším místem pro každou příležitost.",
+    "s1.title":"Shisha Bar","s1.sub":"Od 16:00 denně","s1.desc":"Prémiový tabák z celého světa. Komfortní pohovky, příjemná obsluha. Ideální pro relaxaci nebo přátelská posezení.","s1.tag":"50+ příchutí",
+    "s2.title":"Cocktail Bar","s2.sub":"Signaturní drinky","s2.desc":"Více než 100 koktejlů, od klasiky po autorské recepty. Prémiové lihoviny, čerstvé ingredience, mistrovské zpracování.","s2.tag":"100+ koktejlů",
+    "s3.title":"Karaoke","s3.sub":"Sklep / Basement","s3.desc":"Suterén plný energie. Zpívejte své oblíbené hity, bavte přátele a vytvářejte nezapomenutelné vzpomínky.","s3.tag":"Každý večer",
+    "s4.title":"Bottle Service","s4.sub":"VIP experience","s4.desc":"Rezervujte stůl s bottle service pro svou skupinu. Prémiový alkohol, osobní obsluha a VIP zacházení celý večer.","s4.tag":"Rezervace nutná",
+    "menu.label":"Výběr","menu.title":"Náš sortiment",
+    "tab.cocktails":"Koktejly","tab.shisha":"Shisha","tab.spirits":"Lihoviny","tab.soft":"Nealko",
+    "hours.title":"Otevírací\ndoba",
+    "day.mon":"Po","day.tue":"Út","day.wed":"St","day.thu":"Čt","day.fri":"Pá","day.sat":"So","day.sun":"Ne",
+    "contact.label":"Kde nás najdete","contact.title":"Kontakt & mapa",
+    "ci.addr":"Adresa","ci.phone":"Telefon","ci.hours":"Otevřeno","ci.hours.val":"Po–Čt, Ne: 16:00–02:00\nPá–So: 16:00–04:00",
+    "ci.metro":"Metro","ci.metro.val":"Náměstí Republiky (B) · Staroměstská (A)",
+    "map.label":"INDUSTRY Prague",
+  },
+  en:{
+    "preloader.sub":"Prague · Old Town · Since 2018",
+    "nav.about":"About","nav.adv":"Why us","nav.services":"Services","nav.menu":"Menu","nav.contact":"Contact",
+    "hero.eyebrow":"Malá Štupartská 3 · Prague 1 · Old Town",
+    "hero.sub1":"PRAGUE","hero.sub2":"Hip-Hop Bar · Shisha · Cocktails · Karaoke",
+    "hero.cta1":"View menu","hero.cta2":"Find us","hero.scroll":"Scroll",
+    "about.label":"About us","about.title":"More than just a bar",
+    "about.p1":"INDUSTRY Prague is a modern hip-hop bar in the heart of Prague, just steps from Old Town Square. We offer a unique two-floor space — ground floor and basement — blending club energy with warm hospitality.",
+    "about.p2":"By day we're a premium shisha bar, by night a lively club with bottle service, DJ sets and karaoke. We welcome guests who seek quality, style and unforgettable experiences.",
+    "about.cta":"Our services",
+    "stat.floors":"Floors","stat.cocktails":"Cocktails","stat.shisha":"Shisha flavors","stat.week":"Days/week",
+    "adv.label":"Why us","adv.title":"Our advantages",
+    "adv1.title":"Prime location","adv1.desc":"Heart of Prague, steps from Old Town Square. Easy access on foot, by metro or tram.",
+    "adv2.title":"Hip-Hop vibe","adv2.desc":"The best hip-hop, trap and R&B. Professional DJ sets every weekend. Live the rhythm of the city.",
+    "adv3.title":"Premium cocktails","adv3.desc":"Expert bartenders, signature drinks and premium spirits. Every cocktail is a small work of art.",
+    "adv4.title":"Premium shisha","adv4.desc":"Top quality tobacco, 50+ flavors. Shisha bar open from afternoon. Relaxation and style in one.",
+    "adv5.title":"Karaoke & fun","adv5.desc":"Basement karaoke, bottle service, private celebrations. Perfect for groups and corporate events.",
+    "adv6.title":"Friendly team","adv6.desc":"Professional and welcoming staff. Great service for large groups. Come once, keep coming back.",
+    "srv.label":"What we offer","srv.title":"Our services","srv.desc":"From a relaxed afternoon with shisha to evening cocktails and late-night parties — INDUSTRY Prague is your place for every occasion.",
+    "s1.title":"Shisha Bar","s1.sub":"Open from 4 PM daily","s1.desc":"Premium tobacco from around the world. Comfortable seating, attentive service. Perfect for relaxation or casual hangouts.","s1.tag":"50+ flavors",
+    "s2.title":"Cocktail Bar","s2.sub":"Signature drinks","s2.desc":"Over 100 cocktails, from classics to original recipes. Premium spirits, fresh ingredients, masterful crafting.","s2.tag":"100+ cocktails",
+    "s3.title":"Karaoke","s3.sub":"Basement","s3.desc":"A basement full of energy. Sing your favorite hits, entertain friends and create unforgettable memories.","s3.tag":"Every evening",
+    "s4.title":"Bottle Service","s4.sub":"VIP experience","s4.desc":"Reserve a table with bottle service for your group. Premium spirits, personal service and VIP treatment all night.","s4.tag":"Reservation required",
+    "menu.label":"Selection","menu.title":"Our assortment",
+    "tab.cocktails":"Cocktails","tab.shisha":"Shisha","tab.spirits":"Spirits","tab.soft":"Soft drinks",
+    "hours.title":"Opening\nhours",
+    "day.mon":"Mon","day.tue":"Tue","day.wed":"Wed","day.thu":"Thu","day.fri":"Fri","day.sat":"Sat","day.sun":"Sun",
+    "contact.label":"Find us","contact.title":"Contact & map",
+    "ci.addr":"Address","ci.phone":"Phone","ci.hours":"Open","ci.hours.val":"Mon–Thu, Sun: 4 PM–2 AM\nFri–Sat: 4 PM–4 AM",
+    "ci.metro":"Metro","ci.metro.val":"Náměstí Republiky (B) · Staroměstská (A)",
+    "map.label":"INDUSTRY Prague",
+  },
+  de:{
+    "preloader.sub":"Prag · Altstadt · Seit 2018",
+    "nav.about":"Über uns","nav.adv":"Vorteile","nav.services":"Leistungen","nav.menu":"Menü","nav.contact":"Kontakt",
+    "hero.eyebrow":"Malá Štupartská 3 · Prag 1 · Altstadt",
+    "hero.sub1":"PRAGUE","hero.sub2":"Hip-Hop Bar · Shisha · Cocktails · Karaoke",
+    "hero.cta1":"Menü ansehen","hero.cta2":"Uns finden","hero.scroll":"Scroll",
+    "about.label":"Über uns","about.title":"Mehr als nur eine Bar",
+    "about.p1":"INDUSTRY Prague ist eine moderne Hip-Hop-Bar im Herzen Prags, nur wenige Schritte vom Altstädter Ring entfernt. Wir bieten einen einzigartigen zweigeschossigen Raum — Erdgeschoss und Keller — mit Club-Energie und herzlicher Gastfreundschaft.",
+    "about.p2":"Tagsüber sind wir eine Premium-Shisha-Bar, nachts ein lebendiger Club mit Bottle Service, DJ-Sets und Karaoke. Wir begrüßen Gäste, die Qualität, Stil und unvergessliche Erlebnisse suchen.",
+    "about.cta":"Unsere Leistungen",
+    "stat.floors":"Stockwerke","stat.cocktails":"Cocktails","stat.shisha":"Shisha-Sorten","stat.week":"Tage/Woche",
+    "adv.label":"Warum wir","adv.title":"Unsere Vorteile",
+    "adv1.title":"Top-Lage","adv1.desc":"Prager Stadtzentrum, nahe Altstädter Ring. Zu Fuß, mit U-Bahn oder Straßenbahn erreichbar.",
+    "adv2.title":"Hip-Hop-Atmosphäre","adv2.desc":"Bestes Hip-Hop, Trap und R&B. Professionelle DJ-Sets jedes Wochenende. Lebe den Rhythmus der Stadt.",
+    "adv3.title":"Premium-Cocktails","adv3.desc":"Erfahrene Barkeeper, Signature-Drinks und Premium-Spirituosen. Jeder Cocktail ist ein kleines Kunstwerk.",
+    "adv4.title":"Premium-Shisha","adv4.desc":"Bester Tabak, 50+ Sorten. Shisha-Bar ab Nachmittag geöffnet. Entspannung und Stil in einem.",
+    "adv5.title":"Karaoke & Spaß","adv5.desc":"Keller-Karaoke, Bottle Service, private Feiern. Perfekt für Gruppen und Firmenevents.",
+    "adv6.title":"Freundliches Team","adv6.desc":"Professionelles und herzliches Personal. Guter Service für große Gruppen. Einmal kommen, immer wiederkommen.",
+    "srv.label":"Was wir bieten","srv.title":"Unsere Leistungen","srv.desc":"Vom ruhigen Nachmittag mit Shisha über Abendcocktails bis zur Nachtparty — INDUSTRY Prague ist Ihr Ort für jeden Anlass.",
+    "s1.title":"Shisha-Bar","s1.sub":"Ab 16 Uhr täglich","s1.desc":"Premium-Tabak aus aller Welt. Bequeme Sitzgelegenheiten, aufmerksamer Service. Ideal zum Entspannen.","s1.tag":"50+ Sorten",
+    "s2.title":"Cocktail-Bar","s2.sub":"Signature Drinks","s2.desc":"Über 100 Cocktails, von Klassikern bis zu Eigenkreationen. Premium-Spirituosen, frische Zutaten.","s2.tag":"100+ Cocktails",
+    "s3.title":"Karaoke","s3.sub":"Keller / Basement","s3.desc":"Ein Keller voller Energie. Singen Sie Ihre Lieblingshits und schaffen Sie unvergessliche Erinnerungen.","s3.tag":"Jeden Abend",
+    "s4.title":"Bottle Service","s4.sub":"VIP-Erlebnis","s4.desc":"Tisch mit Bottle Service für Ihre Gruppe reservieren. Premium-Spirituosen, persönlicher Service die ganze Nacht.","s4.tag":"Reservierung erforderlich",
+    "menu.label":"Auswahl","menu.title":"Unser Sortiment",
+    "tab.cocktails":"Cocktails","tab.shisha":"Shisha","tab.spirits":"Spirituosen","tab.soft":"Alkoholfrei",
+    "hours.title":"Öffnungs-\nzeiten",
+    "day.mon":"Mo","day.tue":"Di","day.wed":"Mi","day.thu":"Do","day.fri":"Fr","day.sat":"Sa","day.sun":"So",
+    "contact.label":"Uns finden","contact.title":"Kontakt & Karte",
+    "ci.addr":"Adresse","ci.phone":"Telefon","ci.hours":"Geöffnet","ci.hours.val":"Mo–Do, So: 16–02 Uhr\nFr–Sa: 16–04 Uhr",
+    "ci.metro":"U-Bahn","ci.metro.val":"Náměstí Republiky (B) · Staroměstská (A)",
+    "map.label":"INDUSTRY Prague",
+  },
+  ru:{
+    "preloader.sub":"Прага · Старый город · С 2018",
+    "nav.about":"О нас","nav.adv":"Преимущества","nav.services":"Услуги","nav.menu":"Меню","nav.contact":"Контакты",
+    "hero.eyebrow":"Malá Štupartská 3 · Прага 1 · Старый город",
+    "hero.sub1":"PRAGUE","hero.sub2":"Хип-Хоп бар · Кальян · Коктейли · Karaoke",
+    "hero.cta1":"Смотреть меню","hero.cta2":"Как найти","hero.scroll":"Scroll",
+    "about.label":"О нас","about.title":"Больше чем просто бар",
+    "about.p1":"INDUSTRY Prague — современный хип-хоп бар в самом центре Праги, в нескольких шагах от Старомястской площади. Уникальное пространство на двух этажах — первый этаж и подвал — где энергия клуба сочетается с тёплым гостеприимством.",
+    "about.p2":"Днём мы — премиальный кальянный бар с лучшим табаком в городе, ночью — живой клуб с bottle service, DJ-сетами и karaoke. Добро пожаловать тем, кто ищет качество, стиль и незабываемые впечатления.",
+    "about.cta":"Наши услуги",
+    "stat.floors":"Этажа","stat.cocktails":"Коктейлей","stat.shisha":"Вкусов кальяна","stat.week":"Дней/неделю",
+    "adv.label":"Почему мы","adv.title":"Наши преимущества",
+    "adv1.title":"Идеальное место","adv1.desc":"Центр Праги, рядом со Старомястской площадью. Легко добраться пешком, на метро или трамвае.",
+    "adv2.title":"Хип-Хоп атмосфера","adv2.desc":"Лучший хип-хоп, трэп и R&B. Профессиональные DJ-сеты каждые выходные. Живи ритмом города.",
+    "adv3.title":"Премиальные коктейли","adv3.desc":"Опытные бармены, авторские напитки и топовый алкоголь. Каждый коктейль — маленькое произведение искусства.",
+    "adv4.title":"Премиальный кальян","adv4.desc":"Лучший табак, 50+ вкусов. Кальянный бар открыт с послеобеда. Релакс и стиль в одном месте.",
+    "adv5.title":"Karaoke и веселье","adv5.desc":"Karaoke в подвале, bottle service, частные вечеринки. Идеально для компаний и корпоративов.",
+    "adv6.title":"Дружная команда","adv6.desc":"Профессиональный и приветливый персонал. Отличный сервис для больших компаний. Приходите раз, возвращайтесь всегда.",
+    "srv.label":"Что мы предлагаем","srv.title":"Наши услуги","srv.desc":"От спокойного вечера с кальяном до ночной вечеринки — INDUSTRY Prague создан для каждого повода.",
+    "s1.title":"Кальянный бар","s1.sub":"Открыт с 16:00","s1.desc":"Премиальный табак со всего мира. Удобные диваны, внимательный сервис. Идеально для отдыха в компании.","s1.tag":"50+ вкусов",
+    "s2.title":"Коктейльный бар","s2.sub":"Авторские дринки","s2.desc":"Более 100 коктейлей — от классики до авторских рецептов. Топовый алкоголь, свежие ингредиенты, мастерское исполнение.","s2.tag":"100+ коктейлей",
+    "s3.title":"Karaoke","s3.sub":"Подвал / Basement","s3.desc":"Подвал, полный энергии. Пой любимые хиты, веселись с друзьями и создавай незабываемые воспоминания.","s3.tag":"Каждый вечер",
+    "s4.title":"Bottle Service","s4.sub":"VIP опыт","s4.desc":"Забронируй стол с bottle service для своей компании. Топовый алкоголь, личный официант и VIP-обслуживание весь вечер.","s4.tag":"Нужна бронь",
+    "menu.label":"Выбор","menu.title":"Наш ассортимент",
+    "tab.cocktails":"Коктейли","tab.shisha":"Кальян","tab.spirits":"Алкоголь","tab.soft":"Безалкогольные",
+    "hours.title":"Часы\nработы",
+    "day.mon":"Пн","day.tue":"Вт","day.wed":"Ср","day.thu":"Чт","day.fri":"Пт","day.sat":"Сб","day.sun":"Вс",
+    "contact.label":"Где нас найти","contact.title":"Контакты и карта",
+    "ci.addr":"Адрес","ci.phone":"Телефон","ci.hours":"Открыто","ci.hours.val":"Пн–Чт, Вс: 16:00–02:00\nПт–Сб: 16:00–04:00",
+    "ci.metro":"Метро","ci.metro.val":"Náměstí Republiky (B) · Staroměstská (A)",
+    "map.label":"INDUSTRY Prague",
+  }
+};
+
+let currentLang = 'cs';
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    const val = translations[lang]?.[key];
+    if(val !== undefined) el.textContent = val;
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.toLowerCase()===lang);
+  });
+  document.documentElement.lang = lang;
+}
+
+/* ══ PRELOADER ══ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const pre = document.getElementById('preloader');
+    pre.style.transition='opacity .8s ease';
+    pre.style.opacity='0';
+    setTimeout(()=>{pre.style.display='none'},800);
+  },2400);
+});
+
+/* ══ PARTICLES ══ */
+const particleContainer = document.getElementById('particles');
+for(let i=0;i<30;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  p.style.left = Math.random()*100+'%';
+  p.style.animationDuration = (6+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*8)+'s';
+  p.style.width = p.style.height = (1+Math.random()*3)+'px';
+  p.style.opacity = Math.random()*.8;
+  particleContainer.appendChild(p);
+}
+
+/* ══ TICKER ══ */
+const tickerItems = ['INDUSTRY PRAGUE','SHISHA BAR','HIP-HOP CLUB','COCKTAIL BAR','KARAOKE NIGHT','BOTTLE SERVICE','STARÉ MĚSTO'];
+const track = document.getElementById('tickerTrack');
+let tickerHtml='';
+for(let i=0;i<4;i++){
+  tickerItems.forEach(t=>{
+    tickerHtml+=`<span class="ticker-item">${t}</span><span class="ticker-item ticker-dot">✦</span>`;
+  });
+}
+track.innerHTML = tickerHtml;
+
+/* ══ CURSOR ══ */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+function animCursor(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,.service-card,.adv-card,.menu-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='60px';ring.style.height='60px';ring.style.borderColor='var(--gold)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='40px';ring.style.height='40px';ring.style.borderColor='rgba(201,168,76,.5)'});
+});
+
+/* ══ NAV SCROLL ══ */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* ══ MOBILE MENU ══ */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open')?'hidden':'';
+});
+function closeMobileMenu(){
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ══ REVEAL ON SCROLL ══ */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ══ MENU TABS ══ */
+function switchTab(id){
+  document.querySelectorAll('.menu-tab').forEach((t,i)=>{
+    const ids=['cocktails','shisha','spirits','softdrinks'];
+    t.classList.toggle('active',ids[i]===id);
+  });
+  document.querySelectorAll('.menu-panel').forEach(p=>{
+    p.classList.toggle('active',p.id==='panel-'+id);
+  });
+}
+</script>
+</body>
+</html>
